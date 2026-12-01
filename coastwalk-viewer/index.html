@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<title>Coast Walk – Samir Rajibayev</title>
+<style>
+  :root {
+    --navy: #1F4E78;
+    --navy-soft: #2E6B9A;
+    --alt: #EAF2F8;
+    --line: #C5D5E4;
+    --bg: #f5f8fb;
+    --text: #1a1a1a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg, #dceaf5 0%, var(--bg) 180px);
+    color: var(--text); padding: 16px 12px 40px;
+  }
+  header {
+    max-width: 1100px; margin: 0 auto 16px;
+  }
+  h1 {
+    margin: 0; color: var(--navy); font-size: 1.55rem; letter-spacing: -0.02em;
+  }
+  .sub { color: var(--navy-soft); font-weight: 700; margin-top: 2px; }
+  .meta {
+    margin-top: 8px; font-size: 0.9rem; color: #445;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px 14px;
+  }
+  .meta strong { color: var(--navy); }
+  .tabs {
+    max-width: 1100px; margin: 0 auto 10px; display: flex; gap: 8px;
+  }
+  .tabs button {
+    flex: 1; border: 0; border-radius: 999px; padding: 10px 12px;
+    font-weight: 700; background: #fff; color: var(--navy);
+    border: 1px solid var(--line); font-size: 0.95rem;
+  }
+  .tabs button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  section {
+    display: none; max-width: 1100px; margin: 0 auto;
+    background: #fff; border: 1px solid var(--line); border-radius: 14px;
+    overflow: hidden; box-shadow: 0 8px 24px rgba(31,78,120,.08);
+  }
+  section.show { display: block; }
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table {
+    border-collapse: collapse; width: 100%; min-width: 720px; font-size: 0.82rem;
+  }
+  th {
+    background: var(--navy); color: #fff; text-align: center; padding: 10px 8px;
+    position: sticky; top: 0; white-space: nowrap;
+  }
+  td {
+    padding: 8px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap;
+  }
+  td:first-child, td:nth-child(2), th:first-child, th:nth-child(2) { text-align: left; }
+  tr.alt td { background: var(--alt); }
+  td.yes { color: #9a3412; font-weight: 700; }
+  td.no { color: #166534; font-weight: 700; }
+  .panel-title {
+    padding: 12px 14px; background: #D6E6F2; color: var(--navy); font-weight: 800;
+  }
+  footer {
+    max-width: 1100px; margin: 14px auto 0; text-align: center;
+    color: #667; font-size: 0.85rem;
+  }
+  .dl {
+    max-width: 1100px; margin: 12px auto 0; display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .dl a {
+    display: inline-block; text-decoration: none; background: var(--navy); color: #fff;
+    padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+  }
+  .dl a.secondary { background: #fff; color: var(--navy); border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Outgrove Park Ramblers</h1>
+    <div class="sub">Pembrokeshire Coast Walk</div>
+    <div class="meta">
+      <span><strong>Student:</strong> Samir Rajibayev</span>
+      <span><strong>Class:</strong> 6C</span>
+      <span><strong>Cost:</strong> £650</span>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="active" id="btn-pay" onclick="show('pay')">Payments</button>
+    <button id="btn-walk" onclick="show('walk')">Walks</button>
+  </div>
+
+  <section id="pay" class="show">
+    <div class="panel-title">Payments</div>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th>First</th><th>Last</th><th>DOB</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th>
+          <th>Total</th><th>Avg</th><th>Balance</th><th>Reminder</th>
+        </tr></thead>
+        <tbody>
+          <tr class="alt"><td>Georgina</td><td>Barker</td><td>20/02/1975</td><td>120</td><td>120</td><td>150</td><td>0</td><td>100</td><td>490</td><td>98.0</td><td>160</td><td class="yes">Yes</td></tr>
+<tr class=""><td>Katrina</td><td>Bawe</td><td>28/12/1966</td><td>0</td><td>150</td><td>160</td><td>0</td><td>150</td><td>460</td><td>92.0</td><td>190</td><td class="yes">Yes</td></tr>
+<tr class="alt"><td>Feng</td><td>Chow</td><td>29/04/1987</td><td>110</td><td>100</td><td>150</td><td>120</td><td>70</td><td>550</td><td>110.0</td><td>100</td><td class="no">No</td></tr>
+<tr class=""><td>Xiaofei</td><td>Chow</td><td>03/04/1990</td><td>150</td><td>0</td><td>140</td><td>130</td><td>150</td><td>570</td><td>114.0</td><td>80</td><td class="no">No</td></tr>
+<tr class="alt"><td>Alex</td><td>Dong</td><td>28/01/1983</td><td>140</td><td>130</td><td>140</td><td>120</td><td>120</td><td>650</td><td>130.0</td><td>0</td><td class="no">No</td></tr>
+<tr class=""><td>Lucy</td><td>Fubara</td><td>26/12/1967</td><td>0</td><td>70</td><td>160</td><td>200</td><td>80</td><td>510</td><td>102.0</td><td>140</td><td class="yes">Yes</td></tr>
+<tr class="alt"><td>Hugh</td><td>Khawaldeh</td><td>25/10/1970</td><td>100</td><td>150</td><td>120</td><td>140</td><td>120</td><td>630</td><td>126.0</td><td>20</td><td class="no">No</td></tr>
+<tr class=""><td>Isabel</td><td>Khawaldeh</td><td>25/07/1972</td><td>120</td><td>80</td><td>70</td><td>160</td><td>80</td><td>510</td><td>102.0</td><td>140</td><td class="yes">Yes</td></tr>
+<tr class="alt"><td>Shelby</td><td>Khawaldeh</td><td>23/01/2000</td><td>130</td><td>100</td><td>50</td><td>80</td><td>110</td><td>470</td><td>94.0</td><td>180</td><td class="yes">Yes</td></tr>
+<tr class=""><td>Clarisse</td><td>Law</td><td>23/06/1997</td><td>140</td><td>150</td><td>50</td><td>150</td><td>50</td><td>540</td><td>108.0</td><td>110</td><td class="yes">Yes</td></tr>
+<tr class="alt"><td>Siavash</td><td>Lee</td><td>24/06/1976</td><td>150</td><td>130</td><td>130</td><td>120</td><td>120</td><td>650</td><td>130.0</td><td>0</td><td class="no">No</td></tr>
+<tr class=""><td>Anna</td><td>Marks</td><td>05/06/1977</td><td>150</td><td>140</td><td>0</td><td>120</td><td>60</td><td>470</td><td>94.0</td><td>180</td><td class="yes">Yes</td></tr>
+<tr class="alt"><td>Georgia</td><td>Pickup</td><td>16/07/1975</td><td>130</td><td>160</td><td>0</td><td>180</td><td>0</td><td>470</td><td>94.0</td><td>180</td><td class="yes">Yes</td></tr>
+<tr class=""><td>David</td><td>Pittard</td><td>11/02/1966</td><td>50</td><td>120</td><td>150</td><td>50</td><td>120</td><td>490</td><td>98.0</td><td>160</td><td class="yes">Yes</td></tr>
+<tr class="alt"><td>Alexander</td><td>Rabot</td><td>07/05/1982</td><td>60</td><td>0</td><td>190</td><td>150</td><td>90</td><td>490</td><td>98.0</td><td>160</td><td class="yes">Yes</td></tr>
+<tr class=""><td>Isabel</td><td>Self</td><td>24/04/1995</td><td>0</td><td>100</td><td>150</td><td>140</td><td>130</td><td>520</td><td>104.0</td><td>130</td><td class="yes">Yes</td></tr>
+<tr class="alt"><td>Alexander</td><td>Templeton</td><td>11/04/1989</td><td>190</td><td>0</td><td>160</td><td>120</td><td>0</td><td>470</td><td>94.0</td><td>180</td><td class="yes">Yes</td></tr>
+<tr class=""><td>Arsalan</td><td>Tubman</td><td>21/01/1992</td><td>60</td><td>150</td><td>100</td><td>140</td><td>70</td><td>520</td><td>104.0</td><td>130</td><td class="yes">Yes</td></tr>
+
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="walk">
+    <div class="panel-title">Walks</div>
+    <div class="scroll">
+      <table style="min-width:480px">
+        <thead><tr>
+          <th>Walk Name</th><th>Region</th><th>Difficulty</th><th>Distance (km)</th><th>Average Days</th>
+        </tr></thead>
+        <tbody>
+          <tr class="alt"><td>Anglesey</td><td>WALES</td><td>3</td><td>200</td><td>8</td></tr>
+<tr class=""><td>Ayrshire</td><td>SCOTLAND</td><td>2</td><td>160</td><td>6</td></tr>
+<tr class="alt"><td>Berwickshire</td><td>SCOTLAND</td><td>2</td><td>38</td><td>2</td></tr>
+<tr class=""><td>Bournemouth</td><td>ENGLAND</td><td>5</td><td>59</td><td>2</td></tr>
+<tr class="alt"><td>Causeway</td><td>IRELAND</td><td>3</td><td>53</td><td>2</td></tr>
+<tr class=""><td>Ceredigion</td><td>WALES</td><td>3</td><td>96</td><td>4</td></tr>
+<tr class="alt"><td>Cumbria</td><td>ENGLAND</td><td>2</td><td>291</td><td>12</td></tr>
+<tr class=""><td>Durham</td><td>ENGLAND</td><td>1</td><td>18</td><td>1</td></tr>
+<tr class="alt"><td>Fife</td><td>SCOTLAND</td><td>3</td><td>128</td><td>5</td></tr>
+<tr class=""><td>Isle of Man</td><td>ENGLAND</td><td>2</td><td>152</td><td>6</td></tr>
+<tr class="alt"><td>Lancashire</td><td>ENGLAND</td><td>1</td><td>106</td><td>4</td></tr>
+<tr class=""><td>Meirionnydd</td><td>WALES</td><td>2</td><td>115</td><td>5</td></tr>
+<tr class="alt"><td>Northumberland</td><td>ENGLAND</td><td>2</td><td>102</td><td>4</td></tr>
+<tr class=""><td>Peddars Way</td><td>ENGLAND</td><td>2</td><td>149</td><td>6</td></tr>
+<tr class="alt"><td>Pembroke</td><td>WALES</td><td>5</td><td>298</td><td>12</td></tr>
+<tr class=""><td>Saxon Shore</td><td>ENGLAND</td><td>2</td><td>261</td><td>10</td></tr>
+<tr class="alt"><td>Sefton</td><td>ENGLAND</td><td>1</td><td>34</td><td>1</td></tr>
+<tr class=""><td>Suffolk</td><td>ENGLAND</td><td>2</td><td>80</td><td>3</td></tr>
+
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="dl">
+    <a href="Samir_Rajibayev_6C_COASTWALK.pdf">Download PDF</a>
+    <a class="secondary" href="Samir_Rajibayev_6C_COASTWALK_Completed.xlsx">Download Excel</a>
+  </div>
+  <footer>Practical Excel – Samir Rajibayev – 6C</footer>
+
+<script>
+function show(which) {
+  document.getElementById('pay').classList.toggle('show', which==='pay');
+  document.getElementById('walk').classList.toggle('show', which==='walk');
+  document.getElementById('btn-pay').classList.toggle('active', which==='pay');
+  document.getElementById('btn-walk').classList.toggle('active', which==='walk');
+}
+</script>
+</body>
+</html>
